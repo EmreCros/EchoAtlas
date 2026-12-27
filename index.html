@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EchoAtlas — Müzik keşfi</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="catalog.js"></script>
+<script defer src="model.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<header>
+  <div class="brand"><svg width="37" height="34" viewBox="0 0 37 34" aria-hidden="true"><path d="M3 14v6m6-12v18M15 3v28m6-21v14m6-18v22m6-15v8" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg>EchoAtlas</div>
+  <div class="search">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg>
+    <input type="search" id="query" aria-label="Parça veya sanatçı ara" placeholder="Parça veya sanatçı ara…" autocomplete="off">
+    <div id="matches" hidden></div>
+  </div>
+  <button class="shuffle" id="shuffle"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 6h3q3 0 6 6t6 6h5M2 18h3q2 0 4-3M13 9q2-3 4-3h5M18 2l4 4-4 4m0 4 4 4-4 4"/></svg>Rastgele seç</button>
+</header>
+<main>
+  <section class="record">
+    <div class="label">Seçili parça <span id="serial"></span></div>
+    <div class="disc" aria-hidden="true"><div><b>EA</b></div></div>
+    <h1 id="title"></h1>
+    <div id="artist"></div>
+    <div id="tags"></div>
+  </section>
+  <section class="results">
+    <div class="label" id="size"></div>
+    <h2>Benzer parçalar</h2>
+    <div class="filters" role="group" aria-label="Benzerlik önceliği">
+      <button aria-pressed="true">Dengeli</button><button aria-pressed="false">Tür</button><button aria-pressed="false">Enstrüman</button><button aria-pressed="false">Ruh hâli</button>
+    </div>
+    <div class="guide">Ortak etiketler her parçanın altında. Yeni öneriler için bir parçayı seç.</div>
+    <ol id="list" aria-live="polite"></ol>
+    <button id="back" hidden>← Önceki parçaya dön</button>
+  </section>
+</main>
+<footer>
+  <span><a href="https://github.com/MTG/mtg-jamendo-dataset">MTG-Jamendo</a> · Uyarlanmış etiket verisi · <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a></span>
+  <details><summary>Benzerlik nasıl hesaplanıyor?</summary>
+    <p>Her etiket grubunda nadir etiketlere daha çok ağırlık veren TF-IDF ve kosinüs benzerliği kullanılır. Dengeli modda üç grubun payı eşittir. Bir grup seçtiğinde payı %60’a çıkar, diğer ikisi %20’şer olur.</p>
+    <p>Yüzdeler etiket benzerliğini gösterir. Ses analizi veya dinleme geçmişi kullanılmaz. Aynı sanatçının tekrarı engellenir. Görseller parça numaralarından üretilir.</p>
+  </details>
+</footer>
+</body>
+</html>
