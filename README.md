@@ -1,12 +1,20 @@
-# EchoAtlas
+# EchoAtlas v3
 
 **Can genre and instrument tags help us find tracks with a similar mood?**
 
-EchoAtlas is a bilingual music recommendation experiment. Search 10,516 tracks from 1,055 artists, explore five recommendations at a time and see the tags that connect them. The demo uses metadata only and has no audio playback.
+EchoAtlas is a bilingual music recommendation experiment. Search 10,516 tracks from 1,055 artists, explore five recommendations at a time and see the tags that connect them.
 
 **[Open the demo](https://emrecros.github.io/EchoAtlas/)** · [Explore the executed KNN notebook](analysis.ipynb) · [Ranking code](model.js)
 
 ![EchoAtlas recommending five tracks for Esperanza](preview.png)
+
+## Listening · Dinleme
+
+Use **Listen on Jamendo** or the ↗ beside a suggestion to open the track page directly. The IDs come from MTG-Jamendo. Older entries may have been removed or be unavailable in some regions.
+
+For an in-app preview, open **Local preview**, choose an audio file you have permission to use, and press play. A single file attaches to the selected track. To match a batch, use numeric filenames such as `625208.mp3` or `track_0625208.wav`. The preview covers the first 30 seconds or the whole file if shorter. Audio stays in memory on your device and is discarded on reload. Ranking uses tags only.
+
+**Jamendo’da dinle** veya önerilerin yanındaki ↗ simgesi parçanın sayfasını açar. **Yerel önizleme** ile kendi dosyalarının ilk 30 saniyesini uygulamada dinleyebilirsin. Birden fazla dosya seçerken dosya adını karttaki parça numarasıyla eşleştir. Sayfa yenilenince dosya bağlantıları silinir.
 
 ## Try it locally · Dene
 

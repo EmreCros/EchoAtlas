@@ -1,5 +1,8 @@
 const messages = {
   tr: {
+    listen: 'Jamendo’da dinle ↗', preview: 'Yerel önizleme · 30 sn',
+    pick: 'Ses dosyası seç', added: 'eşleşen kayıt', playError: 'Kayıt açılamadı. Başka bir dosya seç.',
+    fileHelp: 'Tek bir dosya seçili parçaya bağlanır. Toplu eşleştirme için 625208.mp3 veya track_0625208.mp3 gibi adlar kullan. Dosyalar cihazında kalır.',
     page: 'Müzik keşfi', search: 'Parça veya sanatçı ara', shuffle: 'Rastgele seç',
     selected: 'Seçili parça', similar: 'Benzer parçalar', personal: 'Sana özel',
     balanced: 'Dengeli', genre: 'Tür', instrument: 'Enstrüman', mood: 'Ruh hâli',
@@ -15,10 +18,13 @@ const messages = {
     temporary: 'Tarayıcı kaydı kapalı. Beğenilerin sayfayı yenileyince kaybolabilir.',
     credit: 'Uyarlanmış etiket verisi', how: 'Benzerlik nasıl hesaplanıyor?',
     weights: 'TF-IDF nadir etiketlere daha fazla ağırlık verir. Kosinüs benzerliği dengeli modda üç gruba eşit pay verir. Bir grup seçersen payı %60’a çıkar, diğerleri %20’şer olur.',
-    about: 'Sana özel puanı, her beğeninle hesaplanan etiket benzerliklerinin ortalamasıdır. Beğenilen parçalar bu listeden çıkarılır. Her sanatçı en fazla bir kez görünür. Ses kaydı kullanılmaz. Etiketler kaynak dilinde gösterilir.',
+    about: 'Sana özel puanı, her beğeninle hesaplanan etiket benzerliklerinin ortalamasıdır. Beğenilen parçalar bu listeden çıkarılır. Her sanatçı en fazla bir kez görünür. Sıralamada yalnızca etiketler kullanılır.',
     notebook: 'KNN deneyini incele ↗'
   },
   en: {
+    listen: 'Listen on Jamendo ↗', preview: 'Local preview · 30 sec',
+    pick: 'Choose audio', added: 'matched tracks', playError: 'Playback failed. Choose another file.',
+    fileHelp: 'A single file attaches to this track. For bulk matching use names like 625208.mp3 or track_0625208.mp3. Files stay on your device.',
     page: 'Music discovery', search: 'Search tracks or artists', shuffle: 'Shuffle',
     selected: 'Selected track', similar: 'Similar tracks', personal: 'For you',
     balanced: 'Balanced', genre: 'Genre', instrument: 'Instrument', mood: 'Mood',
@@ -34,7 +40,7 @@ const messages = {
     temporary: 'Storage is unavailable. Likes may be lost when you reload.',
     credit: 'Adapted metadata', how: 'How does similarity work?',
     weights: 'TF-IDF gives rare tags more weight. Balanced mode averages cosine similarity across three categories. Prioritizing one category gives it 60% and each other category 20%.',
-    about: 'For you averages tag similarity across all your likes and excludes saved tracks. Each artist appears at most once. No audio is used. Tags are displayed in their original language.',
+    about: 'For you averages tag similarity across all your likes and excludes saved tracks. Each artist appears at most once. Only tags are used for ranking.',
     notebook: 'View the KNN experiment ↗'
   }
 };

@@ -31,6 +31,15 @@
     <div class="track-title"><h1 id="title"></h1><button class="heart" id="like"></button></div>
     <div id="artist"></div>
     <div id="tags"></div>
+    <div id="listen"></div>
+    <details class="local-audio">
+      <summary data-t="preview"></summary>
+      <p data-t="fileHelp"></p>
+      <button id="pick" data-t="pick"></button>
+      <input id="audio-files" type="file" multiple accept="audio/*" hidden>
+      <p id="file-status" role="status"></p>
+      <audio hidden id="player" controls preload="metadata"></audio>
+    </details>
   </section>
   <section class="results">
     <div class="label" id="size"></div>

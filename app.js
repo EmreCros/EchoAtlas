@@ -78,6 +78,52 @@ const clean = s => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().repla
 const keys = catalog.map(t => clean(t.title + ' ' + t.name));
 let seed = catalog.find(t => t.id === 625208);
 let mode = 0;
+const files = new Map();
+const player = byId('player');
+let objectURL;
+function listen(track,compact=false) {
+  const link = element('a',compact ? '↗' : t('listen'),'jamendo');
+  link.href = 'https://www.jamendo.com/track/' + track.id;
+  link.target = '_blank';
+  link.rel = 'noopener noreferrer';
+  link.title = t('listen') + ' · ' + track.title;
+  link.setAttribute('aria-label',link.title);
+  return link;
+}
+function loadClip() {
+  player.pause();
+  player.removeAttribute('src');
+  if (objectURL) URL.revokeObjectURL(objectURL);
+  const file = files.get(seed.id);
+  player.hidden = !file;
+  if (file) {
+    objectURL = URL.createObjectURL(file);
+    player.src = objectURL + '#t=0,30';
+    document.querySelector('.local-audio').open = true;
+  }
+  player.load();
+}
+player.onerror = () => {
+  if (player.hasAttribute('src')) byId('file-status').textContent = t('playError');
+};
+player.ontimeupdate = () => {
+  if (player.currentTime >= 30) { player.pause(); player.currentTime = 0; }
+};
+byId('pick').onclick = () => byId('audio-files').click();
+byId('audio-files').onchange = e => {
+  const chosen = [...e.target.files];
+  if (!chosen.length) return;
+  const matched = new Set();
+  for (const file of chosen) {
+    const id = chosen.length === 1 ? seed.id : Number(file.name.match(/^(?:track_)?(\d+)\.[^.]+$/i)?.[1]);
+    if (!tracksById.has(id)) continue;
+    files.set(id,file);
+    matched.add(id);
+  }
+  e.target.value = '';
+  loadClip();
+  byId('file-status').textContent = matched.size + ' / ' + chosen.length + ' · ' + t('added');
+};
 
 function element(tag, text, className) {
   const el = document.createElement(tag);
@@ -90,6 +136,8 @@ function choose(track, remember = true) {
   if (remember && track !== seed) historyStack.push(seed);
   personal = false;
   seed = track;
+  byId('file-status').textContent = '';
+  loadClip();
   matches.hidden = true;
   query.value = '';
   byId('back').hidden = !historyStack.length;
@@ -102,6 +150,7 @@ function choose(track, remember = true) {
 }
 
 function render() {
+  byId('listen').replaceChildren(listen(seed));
   heart(seed,byId('like'));
   byId('count').textContent = number(likes.size);
   byId('library').title = t('saved');
@@ -123,13 +172,13 @@ function render() {
     const badge = element('span', (percent / 100).toLocaleString(language,{style:'percent'}), 'percent');
     badge.style.setProperty('--score', percent + '%');
     badge.setAttribute('aria-label', t('score') + ' ' + badge.textContent);
-    button.append(element('span','0'+(i+1),'rank'), cover, info, badge, element('span','↗','arrow'));
+    button.append(element('span','0'+(i+1),'rank'), cover, info, badge);
     button.onclick = () => {
       choose(track);
       if (matchMedia('(max-width: 800px)').matches) byId('title').scrollIntoView({block:'center'});
       filters[mode].focus({preventScroll:true});
     };
-    li.append(button, heart(track));
+    li.append(button, listen(track,true), heart(track));
     return li;
   });
   byId('list').replaceChildren(...(rows.length ? rows : [element('li',t('none'))]));
@@ -174,6 +223,7 @@ for (const event of ['click','focusin']) document.addEventListener(event, e => {
 });
 
 function translate() {
+  byId('file-status').textContent = '';
   document.documentElement.lang = language;
   document.title = 'EchoAtlas — ' + t('page');
   document.querySelectorAll('[data-t]').forEach(el => el.textContent = t(el.dataset.t));

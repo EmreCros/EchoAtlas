@@ -1,4 +1,14 @@
 *{box-sizing:border-box}
+.jamendo{display:inline-flex;align-items:center;justify-content:center;min-width:36px;height:38px;border-radius:22px;text-decoration:none;font-size:19px}
+.jamendo:hover{background:#e9ecfb}
+#listen .jamendo,#pick{background:#fff;color:#1b32a4;font-size:14px;font-weight:650;padding:0 17px;margin-top:18px;height:40px;border-radius:22px}
+#listen .jamendo:hover{background:#dfe6ff}
+.local-audio{margin-top:14px;font-size:14px;line-height:1.5;clear:both}
+.local-audio summary{color:#fff}
+.local-audio p{margin:10px 0 0}
+#pick{margin-top:8px}
+#player{width:100%;margin-top:10px}
+@media(max-width:540px){#list .jamendo{min-width:30px}#list .heart{min-width:30px;padding:0}#list button:first-child{gap:7px}}
 :root{--blue:#203bc2;--line:#d4d6d4;--ink:#161a29}
 body{margin:0 auto;padding:0 5%;max-width:1350px;background:#f8f8f4;color:var(--ink);font:15px 'Segoe UI',Arial,sans-serif}
 button,input{color:inherit;font:inherit}
