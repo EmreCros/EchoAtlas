@@ -20,20 +20,33 @@ function createModel(tracks) {
     return index;
   });
 
+  // A profile is the mean of the normalized tag vectors for the liked tracks.
   return function recommend(seed, weights = [1, 1, 1], limit = 5) {
+    const profile = Array.isArray(seed);
+    const sources = new Set(profile ? seed : [seed]);
     const sum = weights.reduce((a, b) => a + b, 0);
     if (weights.length !== 3 || weights.some(w => !Number.isFinite(w) || w < 0) || !sum || !Number.isFinite(sum))
       throw new RangeError('Invalid weights');
     if (!Number.isInteger(limit) || limit < 0) throw new RangeError('Invalid result limit');
-    if (limit === 0) return [];
+    if (limit === 0 || !sources.size) return [];
+    if (profile) {
+      for (const source of sources) {
+        if (!indices[0].get(source.tags[0][0])?.has(source)) throw new RangeError('Unknown track');
+      }
+    }
     const scores = new Map();
+    const terms = indices.map(() => new Map());
     indices.forEach((index, group) => {
       if (!weights[group]) return;
-      for (const tag of seed.tags[group]) {
-        const docs = index.get(tag);
-        const factor = docs.get(seed) * weights[group] / sum;
-        for (const [track, value] of docs) {
-          if (track.artist === seed.artist) continue;
+      for (const source of sources) {
+        for (const tag of source.tags[group]) {
+          const factor = index.get(tag).get(source) * (weights[group] / sum) / sources.size;
+          terms[group].set(tag, (terms[group].get(tag) || 0) + factor);
+        }
+      }
+      for (const [tag, factor] of terms[group]) {
+        for (const [track, value] of index.get(tag)) {
+          if (profile ? sources.has(track) : track.artist === seed.artist) continue;
           scores.set(track, (scores.get(track) || 0) + factor * value);
         }
       }
@@ -44,7 +57,7 @@ function createModel(tracks) {
       if (artists.has(track.artist)) continue;
       artists.add(track.artist);
       const shared = track.tags.map((tags, i) =>
-        tags.filter(tag => weights[i] && seed.tags[i].includes(tag)));
+        tags.filter(tag => terms[i].has(tag)));
       results.push({track, score: Math.min(1, score), shared});
       if (results.length === limit) break;
     }

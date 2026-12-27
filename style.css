@@ -5,7 +5,7 @@ button,input{color:inherit;font:inherit}
 button,summary{cursor:pointer}
 button{background:none;border:none;font-weight:600}
 button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #e66d39;outline-offset:2px}
-header,footer,.brand,.shuffle,.label,.filters,#list button{display:flex;align-items:center;justify-content:space-between}
+header,footer,.brand,.shuffle,.label,.filters,#list button:first-child{display:flex;align-items:center;justify-content:space-between}
 header{gap:24px;padding:25px 0;border-bottom:1px solid var(--line)}
 .brand{gap:9px;letter-spacing:-1.2px;font-size:25px;font-weight:750}
 .brand svg{color:var(--blue)}
@@ -17,7 +17,7 @@ input{background:#fff;border:1px solid var(--line);padding:0 16px 0 48px;width:1
 .shuffle:hover{background:var(--blue)}
 #matches{position:absolute;top:54px;background:white;width:100%;z-index:2;box-shadow:0 10px 32px #161a2920;padding:8px;border-radius:16px}
 #matches button{display:block;text-align:left;padding:12px;width:100%;border-radius:10px;overflow-wrap:anywhere}
-#matches button:hover,#list button:hover,.filters button:hover{background:#e9ecfb}
+#matches button:hover,#list button:first-child:hover,.filters button:hover{background:#e9ecfb}
 main{display:grid;grid-template-columns:40% minmax(0,1fr);gap:5%;padding:38px 0}
 .record{align-self:start;background:linear-gradient(130deg,#314edb,#1429a0);color:#fff;padding:30px 32px 36px;border-radius:22px;overflow-wrap:anywhere}
 .label,.rank{font:600 12px Consolas,monospace;letter-spacing:1.4px;text-transform:uppercase}
@@ -41,7 +41,7 @@ h2{font-size:clamp(35px,3.5vw,53px);margin:12px 0 22px}
 .guide{color:#585e69;margin:16px 0 18px;line-height:1.45;font-size:14px}
 ol{padding:0;list-style:none;border-top:1px solid var(--line)}
 li{border-bottom:1px solid var(--line)}
-#list button{width:100%;text-align:left;gap:16px;padding:14px 4px}
+#list button:first-child{width:100%;text-align:left;gap:16px;padding:14px 4px}
 .rank{color:#696e78;font-size:13px}
 .cover{width:60px;aspect-ratio:1;border-radius:8px;flex:none;background:repeating-radial-gradient(ellipse at 25% 40%,#21212c 0 3px,transparent 4px 8px),#fe864f;transform:translateZ(0);overflow:hidden}
 li:nth-child(2) .cover{background:repeating-linear-gradient(var(--angle),#3055c7 0 6px,#b6cbff 6px 10px)}
@@ -58,7 +58,7 @@ small{font-size:13px;color:var(--blue)}
 footer{align-items:start;gap:14px;border-top:1px solid var(--line);padding:21px 0 32px;font-size:13px;color:#535866}
 details{max-width:475px;line-height:1.6}
 summary,#back,a{color:var(--blue)}
-@media(max-width:1000px){.record{padding:24px}.filters button{padding:9px 11px}#list button{gap:10px}.cover{width:48px}}
+@media(max-width:1000px){.record{padding:24px}.filters button{padding:9px 11px}#list button:first-child{gap:10px}.cover{width:48px}}
 @media(max-width:800px){
   body{max-width:640px}header{flex-wrap:wrap;padding:18px 0;gap:15px}.search{order:3;flex-basis:100%;max-width:none}
   .brand{font-size:21px}.shuffle{font-size:13px;padding:0 12px;height:40px;gap:7px}
@@ -69,4 +69,49 @@ summary,#back,a{color:var(--blue)}
   .filters{gap:4px}.filters button{font-size:12px;padding:9px 8px}
   .percent{width:43px;font-size:15px}strong{font-size:16px}
   footer{flex-direction:column;line-height:1.6}
+}
+[hidden]{display:none!important}
+.tools,.heading,.track-title,li{display:flex;align-items:center;gap:10px}
+.tools{gap:8px}
+.tools button,#personal{white-space:nowrap}
+.heading,.track-title{justify-content:space-between}
+.track-title h1{min-width:0}
+#lang,#library,#personal{height:42px;padding:0 14px;border:1px solid var(--line);border-radius:30px;font-size:14px}
+#library span:first-child{color:#b42e49;font-size:17px}
+#lang:hover,#library:hover,#personal:hover{background:#e9ecfb}
+#personal{color:var(--blue);background:#edf0ff;border-color:#cbd1f6}
+#list button:first-child{min-width:0;flex:1}
+.heart,#close{border-radius:50%;font:26px/1 'Segoe UI Symbol',sans-serif;min-width:40px;height:40px;display:grid;place-items:center}
+.heart:hover,#close:hover{background:#e9ecfb}
+.heart[aria-pressed=true]{color:#bd2342}
+#like{background:#ffffff20;border:1px solid #ffffff75;color:#fff;min-width:46px;height:46px}
+#like:hover{background:#ffffff40}
+#like[aria-pressed=true]{background:#fff;color:#bd2342}
+dialog{width:min(480px,92vw);padding:25px;border:none;border-radius:22px;background:#f8f8f4;color:var(--ink)}
+dialog::backdrop{background:#10122580}
+dialog h2{font-size:30px;margin:0}
+dialog p{color:#535866}
+#saved-list{list-style:none;max-height:46vh;overflow:auto;margin:20px 0;padding:0}
+#saved-list li{padding:8px 0;justify-content:space-between}
+#saved-list button:first-child{text-align:left;overflow-wrap:anywhere;padding:8px 0}
+#saved-list button:first-child:hover{color:var(--blue)}
+@media(max-width:1000px){
+  header{gap:12px}.heading{flex-wrap:wrap;gap:4px;margin-bottom:14px}
+  .heading h2{margin-bottom:10px;font-size:32px}#personal{height:36px;font-size:13px;padding:0 12px}
+  li{gap:3px}.arrow{display:none}
+}
+@media(max-width:800px){
+  .tools{gap:5px}.tools button{height:38px}#lang,#library{padding:0 10px;height:38px}
+  .track-title{padding-top:16px;gap:4px}.track-title h1{margin:0;font-size:24px}
+  #like{height:36px;min-width:36px;font-size:22px}#artist{margin-left:calc(30% + 22px)}
+  .heading h2{font-size:28px;letter-spacing:-1.1px}
+}
+@media(max-width:540px){
+  #shuffle span{display:none}.shuffle#shuffle{width:38px;padding:0;justify-content:center}
+  #library,#lang{font-size:12px;padding:0 8px}.brand{font-size:19px;gap:4px}.brand svg{width:28px}
+  .heading h2{font-size:25px}#personal{font-size:12px;padding:0 9px}
+}
+@media(max-width:375px){
+  .cover{display:none}.brand{font-size:17px}.record{padding:15px}
+  .heading h2{font-size:22px}#list button:first-child{gap:6px}
 }

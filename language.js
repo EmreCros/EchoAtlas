@@ -1,0 +1,40 @@
+const messages = {
+  tr: {
+    page: 'Müzik keşfi', search: 'Parça veya sanatçı ara', shuffle: 'Rastgele seç',
+    selected: 'Seçili parça', similar: 'Benzer parçalar', personal: 'Sana özel',
+    balanced: 'Dengeli', genre: 'Tür', instrument: 'Enstrüman', mood: 'Ruh hâli',
+    priority: 'Benzerlik önceliği', tracks: 'parça', artists: 'sanatçı',
+    guide: 'Bir parçayı seçerek keşfet. Kalbe dokunarak beğenilerine ekle.',
+    profileGuide: 'Beğendiğin {n} parçanın ortak ve farklı etiketlerine göre sıralandı.',
+    empty: 'Öneri almak için bir parçanın yanındaki kalbe dokun.',
+    noResults: 'Bu seçkide eşleşme yok. Başka bir ad dene.',
+    none: 'Bu seçim için yeni bir eşleşme bulunamadı.',
+    back: '← Önceki parçaya dön', saved: 'Beğendiklerim', close: 'Kapat',
+    like: 'Beğen', unlike: 'Beğenilerden çıkar', score: 'Benzerlik',
+    discover: 'Önerilerimi göster', privacy: 'Beğenilerin yalnızca bu tarayıcıda saklanır.',
+    temporary: 'Tarayıcı kaydı kapalı. Beğenilerin sayfayı yenileyince kaybolabilir.',
+    credit: 'Uyarlanmış etiket verisi', how: 'Benzerlik nasıl hesaplanıyor?',
+    weights: 'TF-IDF nadir etiketlere daha fazla ağırlık verir. Kosinüs benzerliği dengeli modda üç gruba eşit pay verir. Bir grup seçersen payı %60’a çıkar, diğerleri %20’şer olur.',
+    about: 'Sana özel puanı, her beğeninle hesaplanan etiket benzerliklerinin ortalamasıdır. Beğenilen parçalar bu listeden çıkarılır. Her sanatçı en fazla bir kez görünür. Ses kaydı kullanılmaz. Etiketler kaynak dilinde gösterilir.',
+    notebook: 'KNN deneyini incele ↗'
+  },
+  en: {
+    page: 'Music discovery', search: 'Search tracks or artists', shuffle: 'Shuffle',
+    selected: 'Selected track', similar: 'Similar tracks', personal: 'For you',
+    balanced: 'Balanced', genre: 'Genre', instrument: 'Instrument', mood: 'Mood',
+    priority: 'Similarity priority', tracks: 'tracks', artists: 'artists',
+    guide: 'Select a track to explore. Tap a heart to save it to your likes.',
+    profileGuide: 'Ranked by average similarity to your liked tracks ({n}).',
+    empty: 'Tap the heart next to a track to get recommendations.',
+    noResults: 'No matches in this selection. Try another name.',
+    none: 'No new matches for this selection.',
+    back: '← Previous track', saved: 'Liked tracks', close: 'Close',
+    like: 'Like', unlike: 'Remove from likes', score: 'Similarity',
+    discover: 'Show my recommendations', privacy: 'Likes are stored only in this browser.',
+    temporary: 'Storage is unavailable. Likes may be lost when you reload.',
+    credit: 'Adapted metadata', how: 'How does similarity work?',
+    weights: 'TF-IDF gives rare tags more weight. Balanced mode averages cosine similarity across three categories. Prioritizing one category gives it 60% and each other category 20%.',
+    about: 'For you averages tag similarity across all your likes and excludes saved tracks. Each artist appears at most once. No audio is used. Tags are displayed in their original language.',
+    notebook: 'View the KNN experiment ↗'
+  }
+};

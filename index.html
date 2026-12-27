@@ -7,6 +7,7 @@
 <link rel="stylesheet" href="style.css">
 <script defer src="catalog.js"></script>
 <script defer src="model.js"></script>
+<script defer src="language.js"></script>
 <script defer src="app.js"></script>
 </head>
 <body>
@@ -17,32 +18,42 @@
     <input type="search" id="query" aria-label="Parça veya sanatçı ara" placeholder="Parça veya sanatçı ara…" autocomplete="off">
     <div id="matches" hidden></div>
   </div>
-  <button class="shuffle" id="shuffle"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 6h3q3 0 6 6t6 6h5M2 18h3q2 0 4-3M13 9q2-3 4-3h5M18 2l4 4-4 4m0 4 4 4-4 4"/></svg>Rastgele seç</button>
+  <div class="tools">
+    <button id="library"><span aria-hidden="true">♥</span> <span id="count">0</span></button>
+    <button id="lang" lang="en">EN</button>
+    <button class="shuffle" id="shuffle"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 6h3q3 0 6 6t6 6h5M2 18h3q2 0 4-3M13 9q2-3 4-3h5M18 2l4 4-4 4m0 4 4 4-4 4"/></svg><span data-t="shuffle"></span></button>
+  </div>
 </header>
 <main>
   <section class="record">
-    <div class="label">Seçili parça <span id="serial"></span></div>
+    <div class="label"><span data-t="selected"></span> <span id="serial"></span></div>
     <div class="disc" aria-hidden="true"><div><b>EA</b></div></div>
-    <h1 id="title"></h1>
+    <div class="track-title"><h1 id="title"></h1><button class="heart" id="like"></button></div>
     <div id="artist"></div>
     <div id="tags"></div>
   </section>
   <section class="results">
     <div class="label" id="size"></div>
-    <h2>Benzer parçalar</h2>
-    <div class="filters" role="group" aria-label="Benzerlik önceliği">
-      <button aria-pressed="true">Dengeli</button><button aria-pressed="false">Tür</button><button aria-pressed="false">Enstrüman</button><button aria-pressed="false">Ruh hâli</button>
+    <div class="heading"><h2 id="heading"></h2><button id="personal"></button></div>
+    <div class="filters" role="group">
+      <button data-t="balanced" aria-pressed="true"></button><button data-t="genre" aria-pressed="false"></button><button data-t="instrument" aria-pressed="false"></button><button data-t="mood" aria-pressed="false"></button>
     </div>
-    <div class="guide">Ortak etiketler her parçanın altında. Yeni öneriler için bir parçayı seç.</div>
+    <p class="guide" id="guide"></p>
     <ol id="list" aria-live="polite"></ol>
-    <button id="back" hidden>← Önceki parçaya dön</button>
+    <button id="back" data-t="back" hidden></button>
   </section>
 </main>
+<dialog id="likes" aria-labelledby="saved">
+  <div class="heading"><h2 id="saved" data-t="saved"></h2><button id="close">×</button></div>
+  <p id="privacy"></p>
+  <ul id="saved-list"></ul>
+  <button class="shuffle" id="discover" data-t="discover"></button>
+</dialog>
 <footer>
-  <span><a href="https://github.com/MTG/mtg-jamendo-dataset">MTG-Jamendo</a> · Uyarlanmış etiket verisi · <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a></span>
-  <details><summary>Benzerlik nasıl hesaplanıyor?</summary>
-    <p>Her etiket grubunda nadir etiketlere daha çok ağırlık veren TF-IDF ve kosinüs benzerliği kullanılır. Dengeli modda üç grubun payı eşittir. Bir grup seçtiğinde payı %60’a çıkar, diğer ikisi %20’şer olur.</p>
-    <p>Yüzdeler etiket benzerliğini gösterir. Ses analizi veya dinleme geçmişi kullanılmaz. Aynı sanatçının tekrarı engellenir. Görseller parça numaralarından üretilir.</p>
+  <span><a href="https://github.com/MTG/mtg-jamendo-dataset">MTG-Jamendo</a> · <span data-t="credit"></span> · <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a></span>
+  <details><summary data-t="how"></summary>
+    <p data-t="weights"></p><p data-t="about"></p>
+    <a href="https://github.com/EmreCros/EchoAtlas/blob/main/analysis.ipynb" data-t="notebook"></a>
   </details>
 </footer>
 </body>

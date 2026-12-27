@@ -4,6 +4,21 @@ const createModel = require('./model');
 const tracks = require('./catalog');
 const recommend = createModel(tracks);
 
+test('personalized scores average similarities, exclude likes and explain matches', () => {
+  const items = ['jazz','folk','rock','blues'].map((genre,id) => ({
+    id, artist:id, tags:[[genre], [id % 2 ? 'piano' : 'bass'], ['warm']]
+  }));
+  const rank = createModel(items);
+  assert.deepEqual(rank([]), []);
+  const both = rank(items.slice(0,2));
+  assert.deepEqual(both.map(r => r.track.id), [2,3]);
+  assert.deepEqual(both[0].shared, [[], ['bass'], ['warm']]);
+  assert.ok(Math.abs(both[0].score - 0.5) < 1e-10);
+  assert.deepEqual(rank([items[0],items[0],items[1]]), both);
+  assert.equal(rank([items[1]])[0].track.id, 3);
+  assert.deepEqual(rank(items), []);
+});
+
 test('limits are respected and invalid weights fail early', () => {
   assert.deepEqual(recommend(tracks[0], undefined, 0), []);
   assert.equal(recommend(tracks[0], undefined, 2).length, 2);

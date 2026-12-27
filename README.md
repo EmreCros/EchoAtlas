@@ -2,7 +2,9 @@
 
 **Can genre and instrument tags help us find tracks with a similar mood?**
 
-EchoAtlas is an offline music recommendation experiment with a Turkish interface. Search 10,516 tracks from 1,055 artists, explore five recommendations at a time and see the tags that connect them. The demo uses metadata only and has no audio playback.
+EchoAtlas is a bilingual music recommendation experiment. Search 10,516 tracks from 1,055 artists, explore five recommendations at a time and see the tags that connect them. The demo uses metadata only and has no audio playback.
+
+**[Open the demo](https://emrecros.github.io/EchoAtlas/)** · [Explore the executed KNN notebook](analysis.ipynb) · [Ranking code](model.js)
 
 ![EchoAtlas recommending five tracks for Esperanza](preview.png)
 
@@ -10,11 +12,14 @@ EchoAtlas is an offline music recommendation experiment with a Turkish interface
 
 [Download the ZIP](https://github.com/EmreCros/EchoAtlas/archive/refs/heads/main.zip), extract it and open `index.html` in a browser. Start with **Esperanza**, switch between **Dengeli** (balanced) and **Enstrüman** (instrument), then select a recommendation to use it as the next query.
 
+Select **EN** to switch to English. Save a few tracks with the heart button and select **For you**. Open the heart counter to review or remove likes. The app saves track IDs and language in browser storage when available. Preferences stay on this device and are separate for the web and downloaded versions.
+
 Klasörü indirip `index.html` dosyasını tarayıcıda aç. Kurulum, API anahtarı veya internet bağlantısı gerekmez.
 
 1. İlk parça **Esperanza**. Dengeli modda ilk sıradaki **Coffee break** ile ortak etiketlerini incele.
 2. **Enstrüman** seçeneğine geç. İlk beşte hangi parçalar değişti? Bir parçanın enstrümanları aynı olsa bile türü farklı olabilir.
 3. Bir öneriye tıklayarak onu başlangıç parçası yap. **Önceki parçaya dön** seçeneğiyle karşılaştırmaya devam et.
+4. Kalp simgesiyle birkaç parçayı beğenip **Sana özel** seçeneğine geç. Üstteki kalp sayacından beğenilerini düzenleyebilirsin. Dil tercihin ve beğenilerin tarayıcında saklanır.
 
 Arama yalnızca bu seçkideki parça ve sanatçı adlarını kapsar. Yüzde, seçtiğin önceliğe göre hesaplanan etiket benzerliğidir. Kişisel beğeni olasılığını ölçmez.
 
@@ -23,9 +28,23 @@ Arama yalnızca bu seçkideki parça ve sanatçı adlarını kapsar. Yüzde, se�
 - `prepare.py` joins two MTG-Jamendo tables by track ID. Of 55,609 tracks, 10,516 have names and all three categories of tags. This favors richly annotated tracks.
 - `model.js` builds a separate vector for genre, instrument and mood/theme. Each present tag receives weight `1 + ln((N + 1) / (tag_frequency + 1))`. Vectors are normalized to unit length. An inverted index limits comparisons to tracks sharing a tag.
 - The final score is a weighted mean of three cosine similarities. Each category has equal weight by default. Selecting a priority gives it 60% and the others 20% each.
-- Results exclude the original artist, keep one track per other artist and break ties by ascending track ID.
+- Similar tracks excludes the original artist. For you ranks each candidate by its average similarity to the liked tracks and excludes those saved tracks. Both modes keep at most one result per artist and break ties by ascending track ID.
 
-## Experiment
+## KNN in Python
+
+The [Jupyter notebook](analysis.ipynb) plots the most common tags and runs scikit-learn's `NearestNeighbors` with cosine distance. It samples one query per artist, 1,055 in total. The catalogue remains searchable, the query artist is excluded and the mood/theme labels are used only for evaluation. The browser runs its own JavaScript ranking code.
+
+| Input to KNN | Hit@5 | Precision@5 |
+| --- | ---: | ---: |
+| Genre TF-IDF | 37.44% | 11.17% |
+| Genre and instrument, binary | 40.09% | 12.34% |
+| Genre and instrument, TF-IDF | 43.51% | 13.16% |
+
+The last method found at least one matching theme for 459 queries. This measures tag overlap. The samples below use different query distributions, so their percentages are not directly comparable.
+
+To rerun the notebook, use a Python 3.12 environment, install `python -m pip install -r requirements.txt` and select that kernel in a Jupyter client. Run all cells from the repository root. The bundled catalogue is sufficient.
+
+## JavaScript experiment
 
 Hide the mood/theme category from ranking. For each of 500 distinct tracks sampled with seed 42, count a match if a recommendation shares at least one hidden tag. All methods use the same queries and artist exclusions. Hit@5 counts queries with at least one match. Precision@5 counts matches across all five positions.
 
